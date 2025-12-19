@@ -147,18 +147,45 @@ const AIAdvisor = observer(() => {
     Additions: Explicit mention and inclusion of beacons and tracking pixels. Add a draft disclaimer in the generated policy. Ensure third-party data sharing is addressed, with optional placeholder to list vendors. Highlight user rights under GDPR/CCPA. Remove phone number since don't need it.
     `;
     const consent_request_prompt = `
-    You are a privacy user experience expert specializing in GDPR, ePrivacy, and CCPA compliance.
-    Generate a user-friendly and legally compliant consent message for a website.
-    The message must:
-      1. Explicitly describe the types of data collected both before and after consent (based on the provided arrays).
-      2. Explain clearly *why* the data is collected (purpose and legal basis).
-      3. Identify *who* the data may be shared with (third parties or processors, if mentioned or implied).
-      4. Acknowledge cookies, beacons, and tracking pixels as distinct but related technologies.
-      5. State that the user can control or withdraw consent anytime.
-      6. Include links to [Privacy Policy] and [Cookie Declaration].
-    If any list (cookies or beacons) is empty, you must still provide a clear, explicit statement explaining that *no non-essential data is collected* until consent is given. Avoid vague or generic phrasing.
+    You are a privacy user experience expert specializing in GDPR, ePrivacy, and CCPA. Generate a SHORT, clear consent text for a website based on the scan results provided in JSON.
     Input JSON: ${JSON.stringify(cookieData, null, 2)}
-    Use this information to craft an explicit and transparent consent message.
+    The text must answer exactly these 3 questions, in this order:
+      1. What are we tracking?
+      2. Why are we tracking it (purpose)?
+      3. Who do we share the data with / who provides the tools?
+    Global rules:
+      - 140-180 words.
+      - Plain language, privacy-first.
+      - Output as a single paragraph with no line breaks. Do not format as a list.
+      - Do not include buttons or UI.
+      - Do not use the words “may”, “might”, “can”, “could” when describing tracking after consent. Use present tense: “we use…”, “we load…”
+      - State that consent can be given and revoked on a granular basis by customizing the settings.
+      - Do not mention or hint that a scanner, scan, detection script, or technical inspection was used. Describe tracking as part of the site’s normal operation.
+      - Always end with: “You can read more in our [Privacy Policy] and [Cookie Declaration].”
+      - Use only what is present or clearly inferable from the input lists.
+    Logic:
+      A) If BOTH cookies_post_consent and beacons_post_consent are empty:
+      Write a necessary/functional-only consent text, for example:
+        “We use cookies and similar technologies that are necessary to operate and secure this website. These are first-party or essential services only. We do not load analytics or marketing tools without your consent. Data is processed by us and, where needed, by our hosting/technical service providers. You can change your choice at any time, and you can do it granularly by customizing the settings. You can read more in our [Privacy Policy] and [Cookie Declaration].”
+      If cookies_pre_consent or beacons_pre_consent have entries, mention they are used only for essential / first-party operation.
+      B) If EITHER cookies_post_consent OR beacons_post_consent is non-empty:
+        1. Pre-consent statement
+          - “Before you give consent, we use only the cookies and technologies needed for this site to work, including essential first-party items.”
+        2. Post-consent statement (deterministic, no ‘may’)
+          - “After you give consent, we load additional tracking used on this site to keep it functional, understand where visitors come from, measure visits and site performance, and display embedded content.”
+        3. Provider naming – safe mapping
+          - If domain contains pixel.wp.com or stats.wp.com → call it “WordPress/Automattic statistics services”.
+          - If domain contains youtube → call it “YouTube no-cookie delivery” or “YouTube video delivery (no-cookie mode)”.
+          - If cookie name starts with sbjs_ → call it “source and campaign attribution cookies”.
+          - If domain contains google → call it “Google measurement services”.
+          - If domain contains facebook / meta / doubleclick → call it “Meta/advertising services”.
+          - For all other domains/names that cannot be confidently classified, end with: “and selected service providers.”
+        4. “Who” sentence
+          - Name the identifiable providers from the domains/cookie names in the input, then close with: “and selected service providers.”
+        5. Control sentence
+          - “You can change or withdraw your consent at any time, and you can do it granularly by customizing the settings.”
+        6. Links
+          - “You can read more in our [Privacy Policy] and [Cookie Declaration].”
     `;
     switch (type) {
       case 'domain_categorization':

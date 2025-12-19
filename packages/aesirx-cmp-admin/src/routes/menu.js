@@ -14,12 +14,6 @@ const getMainMenu = (isAdmin = false) => {
       page: 'consent-template',
     },
     {
-      text: 'txt_consent_log',
-      mini_text: 'txt_consent_log',
-      link: `/consents`,
-      page: 'consents',
-    },
-    {
       text: 'txt_consent_logic',
       mini_text: 'txt_consent_logic',
       link: `/consent-logic`,
@@ -28,7 +22,20 @@ const getMainMenu = (isAdmin = false) => {
       text: 'txt_consent_analytics',
       mini_text: 'txt_consent_analytics',
       link: `/consent-advance`,
+      submenu: [
+        {
+          text: 'txt_menu_overview',
+          link: `/consent-advance`,
+          page: 'consent-advance',
+        },
+        {
+          text: 'txt_consent_log',
+          link: `/consents`,
+          page: 'consents',
+        },
+      ],
     },
+
     {
       text: 'txt_geo_handling',
       mini_text: 'txt_geo_handling',
