@@ -1,4 +1,3 @@
-import { env } from 'aesirx-lib';
 
 const freemiumMainMenu = [
   {
