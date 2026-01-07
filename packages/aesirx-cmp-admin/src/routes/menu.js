@@ -1,3 +1,35 @@
+import { env } from 'aesirx-lib';
+
+const freemiumMainMenu = [
+  {
+    text: 'txt_ai_privacy_advisor',
+    mini_text: 'txt_ai_privacy_advisor',
+    link: `/ai-advisor`,
+    page: 'ai-advisor',
+  },
+  {
+    text: 'txt_consent_modal',
+    mini_text: 'txt_consent_modal',
+    link: `/consent-template`,
+    page: 'consent-template',
+  },
+  {
+    text: 'txt_consent_logic',
+    mini_text: 'txt_consent_logic',
+    link: `/consent-logic`,
+  },
+  {
+    text: 'txt_consent_log',
+    mini_text: 'txt_consent_log',
+    link: `/consents`,
+  },
+  {
+    text: 'txt_geo_handling',
+    mini_text: 'txt_geo_handling',
+    link: `/geo-handling`,
+  },
+];
+
 const getMainMenu = (isAdmin = false) => {
   const mainMenu = [
     {
@@ -75,4 +107,4 @@ const getMainMenu = (isAdmin = false) => {
   return mainMenu;
 };
 
-export { getMainMenu };
+export { freemiumMainMenu, getMainMenu };
