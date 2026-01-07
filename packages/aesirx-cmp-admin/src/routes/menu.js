@@ -1,4 +1,3 @@
-
 const freemiumMainMenu = [
   {
     text: 'txt_ai_privacy_advisor',
