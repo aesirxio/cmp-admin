@@ -266,5 +266,6 @@
   "txt_user": "User",
   "txt_row_select_error": "Please first make a selection from the list.",
   "txt_privacy_scanner": "Privacy Scanner",
-  "txt_privacy_monitor": "Privacy Monitor"
+  "txt_privacy_monitor": "Privacy Monitor",
+  "txt_version": "Version"
 }
