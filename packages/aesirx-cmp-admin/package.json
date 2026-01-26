@@ -1,6 +1,6 @@
 {
   "name": "aesirx-cmp-admin",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "GPL-3.0-only",
   "author": "AesirX",
   "main": "dist/index.js",

@@ -24,6 +24,7 @@ class ConsentsTableModel {
     const headerTable = [
       'txt_datetime',
       'txt_expiration',
+      'txt_version',
       'txt_consent',
       'txt_web3id',
       'txt_wallet',
@@ -34,6 +35,7 @@ class ConsentsTableModel {
     const accessor = [
       BI_CONSENTS_LIST_FIELD_KEY.DATETIME,
       BI_CONSENTS_LIST_FIELD_KEY.EXPIRATION,
+      BI_CONSENTS_LIST_FIELD_KEY.CONSENT_VERSION,
       BI_CONSENTS_LIST_FIELD_KEY.TIER,
       BI_CONSENTS_LIST_FIELD_KEY.WEB3ID,
       BI_CONSENTS_LIST_FIELD_KEY.WALLET,
@@ -52,7 +54,8 @@ class ConsentsTableModel {
               : key === BI_CONSENTS_LIST_FIELD_KEY.DATETIME ||
                 key === BI_CONSENTS_LIST_FIELD_KEY.EXPIRATION
               ? 180
-              : key === BI_CONSENTS_LIST_FIELD_KEY.IP
+              : key === BI_CONSENTS_LIST_FIELD_KEY.IP ||
+                key === BI_CONSENTS_LIST_FIELD_KEY.CONSENT_VERSION
               ? 150
               : key === BI_CONSENTS_LIST_FIELD_KEY.WEB3ID
               ? 100
